@@ -3,6 +3,7 @@ import AuthCard from "./components/AuthCard.jsx";
 import ChatbotMockup from "./views/ChatbotMockup.jsx";
 import FeedingMockup from "./views/FeedingMockup.jsx";
 import ForgotView from "./views/ForgotView.jsx";
+import FichaTecnicaMockup from "./views/FichaTecnicaMockup.jsx";
 import InventoryMockup from "./views/InventoryMockup.jsx";
 import LoginView from "./views/LoginView.jsx";
 import LotesMockup from "./views/LotesMockup.jsx";
@@ -16,6 +17,7 @@ const PROTOTYPE_PATHS = [
   "/prototipo-alimentacion",
   "/prototipo-inventario",
   "/prototipo-lotes",
+  "/prototipo-detalle-lote",
   "/prototipo-chatbot",
 ];
 
@@ -84,6 +86,7 @@ canonicalizeLocation();
 function prototypeForPath(path) {
   if (path === "/prototipo-inventario") return { label: "Inventario", view: <InventoryMockup /> };
   if (path === "/prototipo-chatbot") return { label: "Chat IA", view: <ChatbotMockup /> };
+  if (path === "/prototipo-detalle-lote") return { label: "Ficha técnica", view: <FichaTecnicaMockup /> };
   if (path === "/prototipo-lotes") return { label: "Lotes", view: <LotesMockup /> };
   return { label: "Alimentación", view: <FeedingMockup /> };
 }

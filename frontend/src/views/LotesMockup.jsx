@@ -77,6 +77,11 @@ export default function LotesMockup() {
     }
   }
 
+  function abrirFichaTecnica(id) {
+    window.localStorage.setItem("eggcell.loteSeleccionado", id);
+    window.location.assign("/prototipo-detalle-lote");
+  }
+
   const sinLotes = loading === false ? (error === "" ? lotes.length === 0 : false) : false;
   const detalleVacio = estado === "TODOS" ? (idSearch === "" ? galpon === "TODOS" : false) : false;
   const mostrarDetalle = detail ? true : detailLoading ? true : detailError.length > 0;
@@ -206,14 +211,21 @@ export default function LotesMockup() {
             {detailLoading ? <Loader label="Cargando información del lote" /> : null}
             {detailError ? <p className="lotes-dialog-error" role="alert">{detailError}</p> : null}
             {detail ? (
-              <dl className="lote-detail-grid">
-                <div><dt>Raza</dt><dd>{detail.raza}</dd></div>
-                <div><dt>Cantidad actual</dt><dd>{Number(detail.cantidadActual).toLocaleString("es-CO")} aves</dd></div>
-                <div><dt>Estado</dt><dd>{estadoVisible(detail.estado)}</dd></div>
-                <div><dt>Galpón</dt><dd>{detail.galpon ? detail.galpon : "Sin asignar"}</dd></div>
-                <div><dt>Fecha de nacimiento</dt><dd>{formatDate(detail.fechaNacimiento)}</dd></div>
-                <div><dt>Edad</dt><dd>{detail.edadMeses ?? "Sin dato"} meses</dd></div>
-              </dl>
+              <>
+                <dl className="lote-detail-grid">
+                  <div><dt>Raza</dt><dd>{detail.raza}</dd></div>
+                  <div><dt>Cantidad actual</dt><dd>{Number(detail.cantidadActual).toLocaleString("es-CO")} aves</dd></div>
+                  <div><dt>Estado</dt><dd>{estadoVisible(detail.estado)}</dd></div>
+                  <div><dt>Galpón</dt><dd>{detail.galpon ? detail.galpon : "Sin asignar"}</dd></div>
+                  <div><dt>Fecha de nacimiento</dt><dd>{formatDate(detail.fechaNacimiento)}</dd></div>
+                  <div><dt>Edad</dt><dd>{detail.edadMeses ?? "Sin dato"} meses</dd></div>
+                </dl>
+                <div className="lote-dialog__actions">
+                  <button className="prototype-action" type="button" onClick={() => abrirFichaTecnica(detail.id)}>
+                    Abrir ficha técnica completa
+                  </button>
+                </div>
+              </>
             ) : null}
           </section>
         </div>

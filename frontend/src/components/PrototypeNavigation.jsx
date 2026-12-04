@@ -62,6 +62,14 @@ export default function PrototypeNavigation({ active }) {
             Lotes
           </a>
           <a
+            className={active === "ficha" ? "prototype-nav__link is-active" : "prototype-nav__link"}
+            href="/prototipo-detalle-lote"
+            onClick={(event) => changePrototype(event, "/prototipo-detalle-lote", "Ficha técnica", "ficha")}
+            aria-current={active === "ficha" ? "page" : undefined}
+          >
+            Ficha técnica
+          </a>
+          <a
             className={active === "chat" ? "prototype-nav__link is-active" : "prototype-nav__link"}
             href="/prototipo-chatbot"
             onClick={(event) => changePrototype(event, "/prototipo-chatbot", "Chat IA", "chat")}
